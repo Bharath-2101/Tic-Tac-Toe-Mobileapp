@@ -1,53 +1,97 @@
-/**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
- */
+import { Dimensions, PixelRatio } from "react-native";
 
-import { Platform } from 'react-native';
+const { width, height } = Dimensions.get("window");
 
-const tintColorLight = '#0a7ea4';
-const tintColorDark = '#fff';
+const BASE_WIDTH: number = 360;
+const SCREEN_WIDTH: number = width;
+const widthScale: number = SCREEN_WIDTH / BASE_WIDTH;
 
-export const Colors = {
-  light: {
-    text: '#11181C',
-    background: '#fff',
-    tint: tintColorLight,
-    icon: '#687076',
-    tabIconDefault: '#687076',
-    tabIconSelected: tintColorLight,
+const moderateScale = (size: number, factor: number = 0.5): number => {
+  return size + (widthScale * size - size) * factor;
+};
+
+const responsiveFontSize = (fontSize: number, factor = 0.5) => {
+  const newSize: number = moderateScale(fontSize, factor);
+  return Math.round(PixelRatio.roundToNearestPixel(newSize));
+};
+
+const COLORS = {
+  primary: "#FE4C4C",
+  secondary: "#FEC928",
+  tertiary: "#1A2AE5",
+  black: "#000000",
+  white: "#FFFFFF",
+  Gray: "#888888",
+  Green: "#00ff00ff",
+  Red: "#ff0000ff",
+};
+
+const SIZES = {
+  largeTitle: responsiveFontSize(46),
+  h1: responsiveFontSize(34),
+  h2: responsiveFontSize(26),
+  h3: responsiveFontSize(18),
+  h4: responsiveFontSize(14),
+
+  body1: responsiveFontSize(28),
+  body2: responsiveFontSize(20),
+  body3: responsiveFontSize(16),
+  body4: responsiveFontSize(12),
+
+  base: responsiveFontSize(8),
+  borderRadius: 24,
+
+  width,
+  height,
+};
+
+const FONTS = {
+  largeTitle: {
+    fontFamily: "FoundersBold",
+    fontSize: SIZES.largeTitle,
+    lineHeight: Math.round(SIZES.largeTitle * 1.2),
   },
-  dark: {
-    text: '#ECEDEE',
-    background: '#151718',
-    tint: tintColorDark,
-    icon: '#9BA1A6',
-    tabIconDefault: '#9BA1A6',
-    tabIconSelected: tintColorDark,
+  h1: {
+    fontFamily: "FoundersBold",
+    fontSize: SIZES.h1,
+    lineHeight: Math.round(SIZES.h1 * 1),
+  },
+  h2: {
+    fontFamily: "FoundersBold",
+    fontSize: SIZES.h2,
+    lineHeight: Math.round(SIZES.h2 * 1.2),
+  },
+  h3: {
+    fontFamily: "FoundersBold",
+    fontSize: SIZES.h3,
+    lineHeight: Math.round(SIZES.h3 * 1.2),
+  },
+  h4: {
+    fontFamily: "FoundersBold",
+    fontSize: SIZES.h4,
+    lineHeight: Math.round(SIZES.h4 * 1.2),
+  },
+
+  body1: {
+    fontFamily: "FoundersRegular",
+    fontSize: SIZES.body1,
+    lineHeight: Math.round(SIZES.body1 * 1.2),
+  },
+  body2: {
+    fontFamily: "FoundersRegular",
+    fontSize: SIZES.body2,
+    lineHeight: Math.round(SIZES.body2 * 1.2),
+  },
+  body3: {
+    fontFamily: "FoundersRegular",
+    fontSize: SIZES.body3,
+    lineHeight: Math.round(SIZES.body3 * 1.2),
+  },
+  body4: {
+    fontFamily: "FoundersRegular",
+    fontSize: SIZES.body4,
+    lineHeight: Math.round(SIZES.body4 * 1.4),
   },
 };
 
-export const Fonts = Platform.select({
-  ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
-    sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
-    serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
-    rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
-    mono: 'ui-monospace',
-  },
-  default: {
-    sans: 'normal',
-    serif: 'serif',
-    rounded: 'normal',
-    mono: 'monospace',
-  },
-  web: {
-    sans: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
-    serif: "Georgia, 'Times New Roman', serif",
-    rounded: "'SF Pro Rounded', 'Hiragino Maru Gothic ProN', Meiryo, 'MS PGothic', sans-serif",
-    mono: "SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace",
-  },
-});
+export { COLORS, FONTS, SIZES };
