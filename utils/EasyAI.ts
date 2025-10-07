@@ -1,22 +1,23 @@
-interface cell {
-  row: number;
-  col: number;
+import { CellValue } from "@/components/GameBoard";
+
+interface EmptyCellProps {
+  rowIndex: number;
+  colIndex: number;
 }
 
-const EasyAI = (board: string[][]): cell | null => {
-  const emptyCells: cell[] = [];
+export const EasyAI = (Board: CellValue[][]): EmptyCellProps | null => {
+  const emptyCells: EmptyCellProps[] = [];
 
-  board.forEach((row, rowIndex) => {
+  Board.forEach((row, rowIndex) => {
     row.forEach((cell, colIndex) => {
-      if (cell == "") {
-        emptyCells.push({ row: rowIndex, col: colIndex });
-      }
+      if (cell === "") emptyCells.push({ rowIndex, colIndex });
     });
   });
 
-  if (emptyCells.length === 0) return null;
+  if (emptyCells.length === 0) {
+    return null;
+  }
 
-  const pick = Math.floor(Math.random() * emptyCells.length);
-
-  return emptyCells[pick];
+  const randomIndex = Math.floor(Math.random() * emptyCells.length);
+  return emptyCells[randomIndex];
 };

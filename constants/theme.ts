@@ -18,12 +18,14 @@ const responsiveFontSize = (fontSize: number, factor = 0.5) => {
 const COLORS = {
   primary: "#FE4C4C",
   secondary: "#FEC928",
-  tertiary: "#1A2AE5",
+  tertiary: "#496FE8",
   black: "#000000",
   white: "#FFFFFF",
   Gray: "#888888",
   Green: "#00ff00ff",
   Red: "#ff0000ff",
+  MutedPrimary: "#FE4C4C67",
+  MutedSecondary: "#FEC92867",
 };
 
 const SIZES = {
@@ -54,7 +56,7 @@ const FONTS = {
   h1: {
     fontFamily: "FoundersBold",
     fontSize: SIZES.h1,
-    lineHeight: Math.round(SIZES.h1 * 1),
+    lineHeight: Math.round(SIZES.h1 * 1.2),
   },
   h2: {
     fontFamily: "FoundersBold",

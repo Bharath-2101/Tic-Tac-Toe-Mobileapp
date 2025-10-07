@@ -1,6 +1,20 @@
 import { IMAGES } from "@/constants";
+import { ImageSourcePropType } from "react-native";
 
-const Options = {
+type OptionImage = ImageSourcePropType;
+
+interface OptionItem {
+  Title: string;
+  Image: OptionImage;
+}
+
+interface OptionsType {
+  Layout: OptionItem[];
+  Diffculty: OptionItem[];
+  Mode: OptionItem[];
+}
+
+const Options: OptionsType = {
   Layout: [
     {
       Title: "3X3",
@@ -37,4 +51,4 @@ const Options = {
   ],
 };
 
-export { Options };
+export { OptionItem, Options, OptionsType };

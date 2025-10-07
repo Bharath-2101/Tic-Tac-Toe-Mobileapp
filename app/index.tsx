@@ -6,7 +6,6 @@ import Animated, {
   Easing,
   FadeInDown,
   FadeInUp,
-  FadeOutUp,
 } from "react-native-reanimated";
 
 const BlocksContainerTranslateY = (SIZES.height * 0.8) / 2;
@@ -22,14 +21,8 @@ const index = () => {
     <View style={styles.Container}>
       <View style={styles.LogoContainer}>
         <Animated.View
-          entering={FadeInUp.duration(700)
-            .easing(Easing.inOut(Easing.quad))
-            .withInitialValues({
-              opacity: 0,
-              transform: [{ translateY: -BlocksContainerTranslateY }],
-            })}
-          exiting={FadeOutUp.duration(700)
-            .easing(Easing.inOut(Easing.quad))
+          entering={FadeInUp.duration(1000)
+            .easing(Easing.bezier(0.87, 0, 0.13, 1))
             .withInitialValues({
               opacity: 0,
               transform: [{ translateY: -BlocksContainerTranslateY }],
@@ -39,13 +32,13 @@ const index = () => {
           <Image source={ICONS.Cross} style={styles.Icon} />
         </Animated.View>
         <Animated.View
-          entering={FadeInUp.duration(700)
-            .easing(Easing.inOut(Easing.quad))
+          entering={FadeInUp.duration(1000)
+            .easing(Easing.bezier(0.87, 0, 0.13, 1))
             .withInitialValues({
               opacity: 0,
               transform: [{ translateY: -BlocksContainerTranslateY }],
             })
-            .delay(300)}
+            .delay(500)}
           style={styles.BlocksContainer}
         >
           <Image source={ICONS.Circle} style={styles.Icon} />
@@ -53,9 +46,9 @@ const index = () => {
         <View style={styles.TitleContainer}>
           <View style={styles.Titles}>
             <Animated.Text
-              entering={FadeInDown.delay(700)
-                .easing(Easing.inOut(Easing.quad))
-                .duration(400)
+              entering={FadeInDown.delay(1000)
+                .easing(Easing.bezier(0.87, 0, 0.13, 1))
+                .duration(700)
                 .withInitialValues({
                   transform: [{ translateY: 100 }],
                 })}
@@ -64,18 +57,18 @@ const index = () => {
               TIC
             </Animated.Text>
             <Animated.Text
-              entering={FadeInDown.delay(900)
-                .easing(Easing.inOut(Easing.quad))
-                .duration(400)
+              entering={FadeInDown.delay(1200)
+                .easing(Easing.bezier(0.87, 0, 0.13, 1))
+                .duration(700)
                 .withInitialValues({ transform: [{ translateY: 100 }] })}
               style={styles.TitlePart}
             >
               TAC
             </Animated.Text>
             <Animated.Text
-              entering={FadeInDown.delay(1100)
-                .easing(Easing.inOut(Easing.quad))
-                .duration(400)
+              entering={FadeInDown.delay(1400)
+                .easing(Easing.bezier(0.87, 0, 0.13, 1))
+                .duration(700)
                 .withInitialValues({ transform: [{ translateY: 100 }] })}
               style={styles.TitlePart}
             >
@@ -96,9 +89,9 @@ const index = () => {
           onPress={() => handleExitingPress()}
         >
           <Animated.View
-            entering={FadeInDown.delay(1300)
-              .easing(Easing.inOut(Easing.quad))
-              .duration(400)
+            entering={FadeInDown.delay(1800)
+              .easing(Easing.bezier(0.87, 0, 0.13, 1))
+              .duration(700)
               .withInitialValues({ transform: [{ translateY: 100 }] })}
             style={styles.PlayButton}
           >
